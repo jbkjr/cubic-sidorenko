@@ -2,7 +2,9 @@
 
 The paper constructs a connected 3-regular bipartite pattern of girth six violating Sidorenko's inequality. The argument is existential. The 16-vertex seed itself is subcubic.
 
-The primary census is a small standard-library Python program. The paper proves the uniform matrix estimates and the four exceptional cases by hand. The Lean proof of strict contraction assumes a centered product estimate. No formal proof of the complete theorem is claimed.
+Version 1.1.0 adds the [Lean classification](proof/lean/mm/Mm/CubicCensus/Result.lean) underlying the finite profile check in §3. The four exceptional contractions occur, and the minimum elementary insertion cost in each case is 19. A separate argument in the paper improves the bound to 18. The full numerical table is checked by the included Python programs.
+
+The earlier [strict contraction lemma](proof/lean/mm/Mm/CubicParity/Main.lean) assumes a centered product estimate. The finite-field analysis and the construction of the final graph are proved in the paper. No full Lean proof of the graph theorem is claimed.
 
 ## Replay
 

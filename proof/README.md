@@ -72,7 +72,42 @@ separation condition allowed both collisions and new squares. These
 checks cover graph structure only. They make no claim that any graph
 from the finite test has a homomorphism deficit.
 
-## Lean boundary
+## Lean verification of §3
+
+[Definitions](lean/mm/Mm/CubicCensus/Challenge.lean) ·
+[Universal bound](lean/mm/Mm/CubicCensus/Bound.lean) ·
+[Expanded statement](lean/mm/Mm/CubicCensus/Main.lean) ·
+[Sharpness](lean/mm/Mm/CubicCensus/Exceptions.lean) ·
+[Classification](lean/mm/Mm/CubicCensus/Result.lean)
+
+CubicCensus.classification proves that a valid profile is nonprincipal and
+admits no insertion order with strict saving if and only if it is one of
+the four exceptional octahedral forms. The four contractions 04, 23, 24
+and 35 all occur as abstract profiles. The minimum elementary insertion
+cost is 19 for each. The geometric saving to 18 needs the argument in §3.
+
+Lean also verifies the 877 set partitions, the six partition-list counts and
+the structural facts in GeometrySection1. The proposition CensusTableCounts
+is defined for reference. Its full histogram of principal and nonprincipal
+profiles is checked separately in Python. No theorem assumes that histogram.
+
+From the proof directory with the toolchain and cache described below, run
+
+~~~sh
+python3 -Bu verify/cubic-census-lean/regenerate.py
+python3 -Bu verify/cubic-census-lean/replay.py
+~~~
+
+The first command reconstructs and compares the five generated modules.
+The second works in a fresh directory. It compiles the 14 modules serially
+from source, checks axioms, exercises negative controls and replays all
+modules in both kernel checker modes. Python produces the certificates.
+The Lean kernel verifies their coverage and the soundness of each case.
+Gemini 4 Neon developed the initial formalization and certificate construction.
+GPT-6.3 Astra completed the proof and the exception analysis and wrote the
+replay tests.
+
+## Lean verification of §6
 
 [Challenge](lean/mm/Mm/CubicParity/Challenge.lean) ·
 [Local proof](lean/mm/Mm/CubicParity/Main.lean)
@@ -85,10 +120,10 @@ conclusion is strict contraction on nonconstant nonnegative inputs
 written as squares. No upper bound for the finite-field operator and
 no graph homomorphism theorem is inferred by Lean alone.
 
-The separate Lean replay needs the pinned Lean 4.37.0 toolchain and
+Both Lean replays require the pinned Lean 4.37.0 toolchain and
 precompiled Mathlib dependencies in lean/mm/.lake/packages at the
 manifest revisions. From an existing cache they can be linked.
-The command from the proof directory is
+For §6 the command from the proof directory is
 
 ~~~sh
 python3 -Bu verify/cubic26-hc-lean/replay.py
