@@ -1,0 +1,28 @@
+PASS graph, face cuts, mask counts and stable colors
+n  mode     partitions   principal   other  exceptions
+(2, 'cut') 52 7 149 0
+(3, 'cut') 191 21 2616 0
+(4, 'cut') 205 35 24065 0
+(5, 'cut') 55 0 78875 0
+(5, 'unsigned') 30 0 345 0
+(6, 'unsigned') 15 0 670 4
+caught moved double edge
+caught empty census
+caught increase insertion cost
+caught omit all six-block cases
+PASS geometry and ranks, including four mutations
+steps 21
+rounds 7; final classes: [ 11 14 ] [ 10 15 ] [ 12 13 ] [ 0 3 ] [ 1 4 ] [ 5 8 ] [ 6 9 ] [ 2 7 ]
+endomorphisms 986876
+FACTOR-1  identity score by round: 0 0 0 0 0 0 0
+FACTOR-1  best endomorphism score: 1 12 7 7 7 7 2
+  number 1024
+  a maximizer: 2 2 2 10 10 2 10 10 10 2 10 10 10 2 2 2
+FACTOR-2 identity score by round: 114 74 62 54 50 46 42
+FACTOR-2 best endomorphism score: 114 74 62 54 50 46 42
+  number 2
+  maximizer: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+  maximizer: 3 4 7 0 1 8 9 2 5 6 15 14 13 12 11 10
+PASS graph, face cuts, mask counts and stable colors
+caught missing factor two
+PASS full finite replay and five controls
